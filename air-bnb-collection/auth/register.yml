@@ -1,0 +1,25 @@
+info:
+  name: register
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:4000/auth/register
+  body:
+    type: json
+    data: |-
+      {
+        "name": "bavly",
+        "email": "bavly@gmail.com",
+        "password": "bav123",
+        "phoneNumber": "01289970797"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

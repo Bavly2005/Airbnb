@@ -10,6 +10,7 @@ import {
 } from 'nestjs-i18n';
 import path from 'path';
 import { EnvironmentInterface } from './common/configurations/environment.interface';
+import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
   imports: [
@@ -18,7 +19,6 @@ import { EnvironmentInterface } from './common/configurations/environment.interf
       validationSchema: envShcema,
       load: [configMapping],
     }),
-
     I18nModule.forRootAsync({
       useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
         fallbackLanguage: configService.getOrThrow('fullbackLanguage'),
@@ -32,6 +32,12 @@ import { EnvironmentInterface } from './common/configurations/environment.interf
         AcceptLanguageResolver,
         new HeaderResolver(['x-lang']),
       ],
+      inject: [ConfigService],
+    }),
+    MongooseModule.forRootAsync({
+      useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
+        uri: configService.getOrThrow('mongodbUri'),
+      }),
       inject: [ConfigService],
     }),
   ],
