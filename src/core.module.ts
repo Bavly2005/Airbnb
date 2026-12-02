@@ -23,7 +23,7 @@ import { MongooseModule } from '@nestjs/mongoose';
       useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
         fallbackLanguage: configService.getOrThrow('fullbackLanguage'),
         loaderOptions: {
-          path: path.join(__dirname, '/i18n/ar'),
+          path: path.join(__dirname, '/i18n/'),
           watch: true,
         },
       }),
