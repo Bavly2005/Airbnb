@@ -6,7 +6,6 @@ import { formatInputValidationErrors } from '../input-validation/format-input-va
 
 @Catch()
 export class CustomExceptionFilter implements ExceptionFilter {
-  // private readonly logger = new Logger(CustomExceptionFilter.name);
   constructor(private readonly i18nService: I18nService) {}
 
   catch(exception: any, host: ArgumentsHost) {
