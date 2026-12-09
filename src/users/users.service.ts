@@ -3,10 +3,9 @@ import { InjectModel } from '@nestjs/mongoose';
 import { User } from './schema/user.schema';
 import { Model, QueryFilter } from 'mongoose';
 import { CreateUserDto } from './dto/create-user.dto';
-import { BadRequestException } from 'src/common/error-handeling/custom-exceptions/bad-request.exception';
-import * as bcrypt from 'bcryptjs';
 import { CreateUserUseCase } from './use-cases/create-user.usecase';
 import { FindOneUserUseCase } from './use-cases/findone-user.usecase';
+import { UserResponseDto } from './dto/user-response.dto';
 
 @Injectable()
 export class UsersService {
@@ -16,7 +15,7 @@ export class UsersService {
     private readonly findOneUserUseCase: FindOneUserUseCase,
   ) {}
 
-  async create(body: CreateUserDto) {
+  async create(body: CreateUserDto): Promise<UserResponseDto> {
     return this.createUserUseCase.execute(body);
   }
 

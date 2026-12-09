@@ -8,6 +8,8 @@ import { Model } from 'mongoose';
 import { InjectModel } from '@nestjs/mongoose';
 import * as bcrypt from 'bcryptjs';
 import { GenerateTokensUseCase } from './generate-tokens.usecase';
+import { AuthResponseDto } from '../dtos/auth-response.dto';
+import { plainToInstance } from 'class-transformer';
 
 @Injectable()
 export class RefreshTokenUseCase {
@@ -18,7 +20,7 @@ export class RefreshTokenUseCase {
     private readonly generateTokensUseCase: GenerateTokensUseCase,
   ) {}
 
-  async execute(body: RefreshTokenDto) {
+  async execute(body: RefreshTokenDto): Promise<AuthResponseDto> {
     type RefreshTokenPayload = { userId: string; type: string };
     let decodedToken: RefreshTokenPayload;
     try {
@@ -50,6 +52,9 @@ export class RefreshTokenUseCase {
       throw new ForbiddenException('Invalid refresh token');
 
     // generate new tokens
-    return await this.generateTokensUseCase.execute(refreshTokenDoc.userId);
+    const { accessToken, refreshToken } =
+      await this.generateTokensUseCase.execute(refreshTokenDoc.userId);
+
+    return plainToInstance(AuthResponseDto, { accessToken, refreshToken });
   }
 }

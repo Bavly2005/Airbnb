@@ -5,6 +5,8 @@ import { BadRequestException } from 'src/common/error-handeling/custom-exception
 import { I18nService } from 'nestjs-i18n';
 import * as bcrypt from 'bcryptjs';
 import { GenerateTokensUseCase } from './generate-tokens.usecase';
+import { AuthResponseDto } from '../dtos/auth-response.dto';
+import { plainToInstance } from 'class-transformer';
 
 @Injectable()
 export class LoginUseCase {
@@ -14,7 +16,7 @@ export class LoginUseCase {
     private readonly generateTokensUseCase: GenerateTokensUseCase,
   ) {}
 
-  async execute(body: LoginDto) {
+  async execute(body: LoginDto): Promise<AuthResponseDto> {
     // find user by email
     const user = await this.usersService.findOne({ email: body.email }); // check if user exists
     if (!user)
@@ -33,6 +35,9 @@ export class LoginUseCase {
       );
 
     // generate tokens
-    return this.generateTokensUseCase.execute(user._id.toString());
+    const { accessToken, refreshToken } =
+      await this.generateTokensUseCase.execute(user._id.toString());
+
+    return plainToInstance(AuthResponseDto, { accessToken, refreshToken });
   }
 }

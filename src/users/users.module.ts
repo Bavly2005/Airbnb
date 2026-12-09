@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { User, UserSchema } from './schema/user.schema';
 import { CreateUserUseCase } from './use-cases/create-user.usecase';
 import { FindOneUserUseCase } from './use-cases/findone-user.usecase';
+import { UsersController } from './users.controller';
 
 @Module({
   imports: [
@@ -11,5 +12,6 @@ import { FindOneUserUseCase } from './use-cases/findone-user.usecase';
   ],
   providers: [UsersService, CreateUserUseCase, FindOneUserUseCase],
   exports: [UsersService],
+  controllers: [UsersController],
 })
 export class UsersModule {}
